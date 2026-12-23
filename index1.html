@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#12070b">
+<title>My Best Friend ❤️</title>
+<style>
+:root{--red:#e11d48;--pink:#ffc1d0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at top,#42101f 0,#16080e 48%,#090609 100%);color:#fff;font-family:Georgia,serif;min-height:100vh;overflow-x:hidden}
+button{font:inherit}
+#gate{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:22px;background:linear-gradient(145deg,rgba(8,4,7,.96),rgba(55,5,23,.97));transition:opacity .8s ease,visibility .8s ease}
+#gate.hide{opacity:0;visibility:hidden;pointer-events:none}
+.panel,.card{width:min(680px,100%);padding:34px 24px;border:1px solid rgba(255,190,205,.25);border-radius:24px;background:rgba(255,255,255,.07);box-shadow:0 20px 70px #0009;text-align:center;backdrop-filter:blur(12px)}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--pink)}
+h1{font-size:clamp(44px,12vw,78px);margin:18px 0 8px;color:#fff}
+h2{font-size:clamp(30px,7vw,48px);margin:12px 0;color:#fff}
+p{font:16px/1.75 Arial,sans-serif;color:#f5dce3}
+input{width:100%;max-width:320px;padding:15px;border-radius:12px;border:1px solid #9f3652;background:#160a10;color:white;text-align:center;font-size:20px;letter-spacing:5px;margin:16px 0}
+.btn{border:0;border-radius:999px;padding:14px 24px;background:linear-gradient(90deg,#a30e36,#ed315e);color:white;font:bold 14px Arial,sans-serif;cursor:pointer;box-shadow:0 8px 24px #e11d4844;transition:transform .2s,box-shadow .2s}
+.btn:active{transform:scale(.96)}
+.btn:hover{box-shadow:0 10px 30px #e11d4877;transform:translateY(-2px)}
+#error{min-height:22px;color:#ff9ab1;font:13px Arial,sans-serif}
+main{display:none;position:relative;isolation:isolate}
+section{min-height:92vh;display:grid;place-items:center;padding:36px 18px}
+.card{max-width:760px;animation:cardIn 1s both}
+#memories .card{animation-delay:.15s}
+.photo{overflow:hidden;border:1px solid #a94a64;border-radius:16px;background:#250d17;box-shadow:0 14px 38px #0007}
+.photo img{display:block;width:100%;height:auto;max-height:560px;object-fit:cover;animation:photoReveal 1.4s both}
+.caption{padding:10px;font:13px Arial,sans-serif;color:#f5dce3}
+.heart{font-size:34px;color:var(--red);margin:12px;animation:heartbeat 1.4s ease-in-out infinite}
+.float-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+.float-heart{position:absolute;bottom:-50px;color:#ff557d;text-shadow:0 0 12px #ff174f99;animation:floatUp linear forwards}
+#surprise.unlocked section:first-child .card{animation:heroIn 1.2s both}
+footer{text-align:center;padding:25px;color:#bd8998;font:12px Arial,sans-serif}
+@keyframes cardIn{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes heroIn{0%{opacity:0;transform:translateY(24px) scale(.94)}70%{opacity:1;transform:translateY(-4px) scale(1.01)}100%{transform:translateY(0) scale(1)}}
+@keyframes photoReveal{from{opacity:0;transform:scale(1.05);filter:blur(5px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0deg);opacity:0}12%{opacity:.85}100%{transform:translateY(-115vh) rotate(28deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="gate">
+  <div class="panel">
+    <div class="eyebrow">A little surprise is waiting</div>
+    <h1>My Best Friend <span style="color:#ff416c">♥</span></h1>
+    <p>Enter the secret code to open your special surprise.</p>
+    <form id="unlockForm">
+      <input id="password" type="password" inputmode="numeric" placeholder="Password" aria-label="Password" autocomplete="off">
+      <br><button class="btn" type="submit">UNLOCK MY SURPRISE ♥</button>
+    </form>
+    <div id="error" aria-live="polite"></div>
+  </div>
+</div>
+<div class="float-layer" id="floatLayer" aria-hidden="true"></div>
+<main id="surprise">
+  <section>
+    <div class="card">
+      <div class="eyebrow">Made with love</div>
+      <h1>My Best Friend <span style="color:#ff416c">♥</span></h1>
+      <p>Some people make ordinary days feel special. This little page is for one of those people.</p>
+      <div class="heart">♥</div>
+      <button class="btn" onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">OPEN OUR MEMORIES</button>
+    </div>
+  </section>
+  <section id="memories">
+    <div class="card">
+      <div class="eyebrow">A few moments to keep</div>
+      <h2>Our Memories</h2>
+      <p>One special memory, kept close to the heart. ❤️</p>
+      <div class="photo"><img src="memory.webp" alt="A special illustrated memory"><div class="caption">A memory to treasure ❤️</div></div>
+    </div>
+  </section>
+  <section>
+    <div class="card">
+      <div class="eyebrow">A message from the heart</div>
+      <h2>You're one of a kind ❤️</h2>
+      <p>Thank you for being part of so many beautiful memories. Wishing you a day filled with happiness, laughter and everything lovely.</p>
+      <div class="heart">♥</div><p>With lots of love.</p>
+    </div>
+  </section>
+</main>
+<footer>My Best Friend — made with love ♥</footer>
+<script>
+const SECRET = "1224";
+const gate = document.getElementById("gate");
+const main = document.getElementById("surprise");
+const floatLayer = document.getElementById("floatLayer");
+function makeHearts(){
+  const symbols = ["♥","♡","❤"];
+  for(let i=0;i<18;i++){
+    const heart=document.createElement("span");
+    heart.className="float-heart";
+    heart.textContent=symbols[i%symbols.length];
+    heart.style.left=(Math.random()*100)+"%";
+    heart.style.fontSize=(14+Math.random()*20)+"px";
+    heart.style.animationDuration=(5+Math.random()*5)+"s";
+    heart.style.animationDelay=(Math.random()*2)+"s";
+    floatLayer.appendChild(heart);
+    heart.addEventListener("animationend",()=>heart.remove());
+  }
+}
+document.getElementById("unlockForm").addEventListener("submit",function(event){
+  event.preventDefault();
+  if(document.getElementById("password").value === SECRET){
+    main.style.display="block";
+    main.classList.add("unlocked");
+    gate.classList.add("hide");
+    makeHearts();
+    const heartTimer=setInterval(makeHearts,4200);
+    setTimeout(()=>clearInterval(heartTimer),30000);
+    window.scrollTo(0,0);
+  } else {
+    document.getElementById("error").textContent="That code doesn't match. Please try again.";
+  }
+});
+</script>
+</body>
+</html>
